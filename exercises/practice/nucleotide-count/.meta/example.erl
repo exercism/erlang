@@ -1,4 +1,4 @@
--module(example).
+-module(nucleotide_count).
 
 -export([count/2, nucleotide_counts/1, validate/1]).
 

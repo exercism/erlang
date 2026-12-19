@@ -1,4 +1,4 @@
--module(example).
+-module(hamming).
 
 -export([distance/2]).
 

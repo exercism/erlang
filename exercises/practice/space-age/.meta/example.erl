@@ -1,4 +1,4 @@
--module(example).
+-module(space_age).
 
 -export([age/2]).
 

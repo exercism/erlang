@@ -1,4 +1,4 @@
--module(example).
+-module(robot_simulator).
 
 -export([advance/1,
          create/0,

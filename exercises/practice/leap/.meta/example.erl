@@ -1,4 +1,4 @@
--module(example).
+-module(leap).
 
 -export([leap_year/1]).
 

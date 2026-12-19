@@ -1,4 +1,4 @@
--module(example).
+-module(spiral_matrix).
 -export([make/1]).
 
 make(N) ->

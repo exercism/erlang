@@ -1,4 +1,4 @@
--module(example).
+-module(knapsack).
 
 -export([maximum_value/2, item/2]).
 

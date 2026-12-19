@@ -1,4 +1,4 @@
--module(example).
+-module(bank_account).
 
 -export([
   balance/1,

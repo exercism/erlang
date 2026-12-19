@@ -1,4 +1,4 @@
--module(example).
+-module(complex_numbers).
 
 -export([abs/1, add/2, conjugate/1, divide/2, equal/2, exp/1, imaginary/1, mul/2, new/2,
     real/1, sub/2]).

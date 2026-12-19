@@ -1,4 +1,4 @@
--module(example).
+-module(allergies).
 
 -export([allergies/1, is_allergic_to/2]).
 

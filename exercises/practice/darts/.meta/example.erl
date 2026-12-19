@@ -1,4 +1,4 @@
--module(example).
+-module(darts).
 
 -export([score/2]).
 

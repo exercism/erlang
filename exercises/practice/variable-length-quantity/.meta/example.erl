@@ -1,4 +1,4 @@
--module(example).
+-module(variable_length_quantity).
 
 -export([encode/1, decode/1]).
 

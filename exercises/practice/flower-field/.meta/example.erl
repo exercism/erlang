@@ -1,4 +1,4 @@
--module(example).
+-module(flower_field).
 
 -export([annotate/1]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(collatz_conjecture).
 
 -export([steps/1]).
 

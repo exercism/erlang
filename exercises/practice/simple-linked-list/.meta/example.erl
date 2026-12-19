@@ -1,4 +1,4 @@
--module(example).
+-module(simple_linked_list).
 
 -export([cons/2, count/1, empty/0, from_native_list/1,
    head/1, reverse/1, tail/1, to_native_list/1]).

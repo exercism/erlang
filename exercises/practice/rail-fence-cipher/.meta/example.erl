@@ -1,4 +1,4 @@
--module(example).
+-module(rail_fence_cipher).
 
 -export([encode/2, decode/2]).
 

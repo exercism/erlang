@@ -8,17 +8,29 @@ yellow=$(tput -Txterm setaf 3)
 reset=$(tput -Txterm sgr0)
 
 failures=()
+stub=""
 
 function register_fail () {
   failures+=($1)
 }
+
+function restore_stub () {
+  if [[ -n "${stub}" && -f "${stub}.bak" ]]; then
+    mv -f "${stub}.bak" "${stub}"
+  fi
+}
+
+# Put the stub back if the script is interrupted during a test
+trap restore_stub EXIT
 
 function run_test () {
   local exercise=${1}
 
   pushd exercises/practice/${exercise} > /dev/null
 
-  ln -s $(pwd)/.meta/example.erl src/example.erl
+  stub="$(pwd)/src/${exercise//-/_}.erl"
+  mv "${stub}" "${stub}.bak"
+  cp .meta/example.erl "${stub}"
 
   printf "%sTesting%s: %s -- " "${yellow}" "${reset}" "${exercise}"
   output=$(rebar3 eunit)
@@ -29,7 +41,8 @@ function run_test () {
     printf "%sPASS%s\n" "${green}" "${reset}"
   fi
 
-  rm -rf _deps _build src/example.erl
+  restore_stub
+  rm -rf _deps _build
 
   popd > /dev/null
 }

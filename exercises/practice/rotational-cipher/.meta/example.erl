@@ -1,4 +1,4 @@
--module(example).
+-module(rotational_cipher).
 
 -export([encrypt/2, decrypt/2]).
 

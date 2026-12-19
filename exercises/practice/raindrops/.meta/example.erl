@@ -1,4 +1,4 @@
--module(example).
+-module(raindrops).
 
 -export([convert/1]).
 

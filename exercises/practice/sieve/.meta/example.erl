@@ -1,4 +1,4 @@
--module(example).
+-module(sieve).
 
 -export([primes/1]).
 

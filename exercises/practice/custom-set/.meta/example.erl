@@ -1,4 +1,4 @@
--module(example).
+-module(custom_set).
 
 -export([add/2, contains/2, difference/2, disjoint/2, empty/1, equal/2, from_list/1, intersection/2, subset/2,
 	 union/2]).

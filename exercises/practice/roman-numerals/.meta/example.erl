@@ -1,4 +1,4 @@
--module(example).
+-module(roman_numerals).
 
 -export([roman/1]).
 

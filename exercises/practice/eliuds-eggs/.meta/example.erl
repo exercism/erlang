@@ -1,4 +1,4 @@
--module(example).
+-module(eliuds_eggs).
 
 -export([egg_count/1]).
 

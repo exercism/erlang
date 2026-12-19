@@ -1,4 +1,4 @@
--module(example).
+-module(minesweeper).
 
 -export([annotate/1]).
 

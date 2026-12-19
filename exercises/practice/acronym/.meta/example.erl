@@ -1,4 +1,4 @@
--module(example).
+-module(acronym).
 
 -export([abbreviate/1]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(pascals_triangle).
 
 -export([rows/1]).
 
