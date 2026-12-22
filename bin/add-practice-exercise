@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+die() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+[[ $# == 1 ]] || die "Usage: $0 <exercise-slug>"
+slug=$1
+[[ $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || die "Invalid exercise slug: $slug"
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+command -v jq >/dev/null || die "Install jq to read the track configuration."
+
+# Stage the scaffold and serialize updates to the shared track config.
+staging=.add-practice-exercise
+mkdir -m 700 -- "$staging" || die "Could not create the staging directory $staging."
+trap 'rm -rf -- "$staging"' EXIT
+
+cp config.json "$staging/original-config.json"
+configured=$(jq -r --arg slug "$slug" \
+    '.exercises | any((.practice[]?.slug, .concept[]?.slug, .foregone[]?); . == $slug)' \
+    "$staging/original-config.json")
+[[ $configured == false ]] || die "Exercise '$slug' is already in config.json."
+
+exercise_dir="exercises/practice/$slug"
+[[ ! -e $exercise_dir && ! -L $exercise_dir ]] || die "Already exists: $exercise_dir"
+[[ -x bin/configlet ]] || die "Run bin/fetch-configlet to install Configlet."
+
+cp "$staging/original-config.json" "$staging/config.json"
+bin/configlet create --practice-exercise "$slug" --track-dir "$PWD/$staging" --verbosity quiet
+
+scaffold="$staging/$exercise_dir"
+module=${slug//-/_}
+cp defaults/rebar.config "$scaffold/rebar.config"
+sed -e "s/%{snake_slug}/$module/g" -e "s/%{slug}/$slug/g" \
+    defaults/exercise.app.src > "$scaffold/src/$module.app.src"
+
+printf '%s\n' "-module('$module')." > "$scaffold/src/$module.erl"
+printf '%s\n' '-module(example).' > "$scaffold/.meta/example.erl"
+cat > "$scaffold/test/${module}_tests.erl" <<EOF
+-module('${module}_tests').
+
+-include_lib("erl_exercism/include/exercism.hrl").
+-include_lib("eunit/include/eunit.hrl").
+EOF
+
+generator_template="$exercise_dir/.meta/generator/tgen_$slug.erl.template"
+mkdir -p "$scaffold/.meta/generator"
+sed "s/%{slug}/$slug/g" defaults/exercise-generator.erl.template > "$staging/$generator_template"
+
+cmp -s "$staging/original-config.json" config.json || die "config.json changed during scaffolding. Run the command again."
+[[ ! -e $exercise_dir && ! -L $exercise_dir ]] || die "Already exists: $exercise_dir"
+mv -- "$scaffold" "$exercise_dir"
+if ! mv -- "$staging/config.json" config.json; then
+    mv -- "$exercise_dir" "$scaffold"
+    exit 1
+fi
+
+printf 'Created %s\n' "$exercise_dir"
+printf 'Fill in %s and remove the .template suffix when the generator is ready.\n' "$generator_template"
