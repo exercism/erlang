@@ -1,4 +1,4 @@
--module(example).
+-module(bob).
 
 -export([response/1]).
 

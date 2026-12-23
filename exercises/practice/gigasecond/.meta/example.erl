@@ -1,4 +1,4 @@
--module(example).
+-module(gigasecond).
 -export([from/1]).
 
 -define(GIGASECOND, 1000000000).

@@ -1,4 +1,4 @@
--module(example).
+-module(change).
 
 -export([find_fewest_coins/2]).
 

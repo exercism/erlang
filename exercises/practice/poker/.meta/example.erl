@@ -1,4 +1,4 @@
--module(example).
+-module(poker).
 -export([best_hands/1]).
 
 -spec best_hands([string()]) -> [string()].

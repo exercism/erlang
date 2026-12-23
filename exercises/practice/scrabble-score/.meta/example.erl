@@ -1,4 +1,4 @@
--module(example).
+-module(scrabble_score).
 
 -export([score/1]).
 

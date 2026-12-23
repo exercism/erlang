@@ -1,4 +1,4 @@
--module(example).
+-module(largest_series_product).
 
 -export([largest_product/2]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(pythagorean_triplet).
 
 -export([triplets_with_sum/1]).
 

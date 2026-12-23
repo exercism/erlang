@@ -1,4 +1,4 @@
--module(example).
+-module(atbash_cipher).
 
 -export([encode/1, decode/1]).
 

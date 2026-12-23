@@ -1,4 +1,4 @@
--module(example).
+-module(strain).
 
 -export([keep/2, discard/2]).
 

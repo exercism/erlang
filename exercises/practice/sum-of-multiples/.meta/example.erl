@@ -1,4 +1,4 @@
--module(example).
+-module(sum_of_multiples).
 
 -export([sum/2]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(accumulate).
 -export([accumulate/2]).
 
 %%

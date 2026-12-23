@@ -1,4 +1,4 @@
--module(example).
+-module(resistor_color_duo).
 
 -export([value/1]).
 

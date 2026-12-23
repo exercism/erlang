@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+# Synopsis:
+# Test the track's exercises.
+# 
+# At a minimum, this file must check if the example/exemplar solution of each 
+# Practice/Concept Exercise passes the exercise's tests.
+#
+# To check this, you usually have to (temporarily) replace the exercise's solution files
+# with its exemplar/example files.
+#
+# If your track uses skipped tests, make sure to (temporarily) enable these tests
+# before running the tests.
+#
+# The path to the solution/example/exemplar files can be found in the exercise's
+# .meta/config.json file, or possibly inferred from the exercise's directory name.
+
+# Example:
+# ./bin/verify-exercises
+
+set -eo pipefail
+
+command -v rebar3 >/dev/null 2>&1 || { echo "rebar3 is required." >&2; exit 1; }
+
+verify_exercise() (
+    local exercise_dir tmp_dir
+    exercise_dir="${1}"
+    echo "Checking $(basename "${exercise_dir}") exercise..."
+    tmp_dir=$(mktemp -d -t exercism-verify-XXXXX)
+    trap 'rm -rf "$tmp_dir"' EXIT
+    cp -r "${exercise_dir}/." "${tmp_dir}"
+    cd "${tmp_dir}"
+
+    ln -s ../.meta/example.erl src/example.erl
+
+    rebar3 eunit
+)
+
+for exercise_dir in ./exercises/{concept,practice}/*/; do
+    if [[ -d "${exercise_dir}" ]]; then
+        verify_exercise "${exercise_dir}"
+    fi
+done

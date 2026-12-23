@@ -1,4 +1,4 @@
--module(example).
+-module(forth).
 
 -export([evaluate/1]).
 

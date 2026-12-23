@@ -1,4 +1,4 @@
--module(example).
+-module(palindrome_products).
 
 -export([smallest/2, largest/2]).
 

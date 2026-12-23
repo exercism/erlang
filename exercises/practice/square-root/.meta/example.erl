@@ -1,4 +1,4 @@
--module(example).
+-module(square_root).
 
 -export([square_root/1]).
 

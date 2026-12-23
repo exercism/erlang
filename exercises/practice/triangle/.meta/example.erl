@@ -1,4 +1,4 @@
--module(example).
+-module(triangle).
 
 -export([kind/3]).
 

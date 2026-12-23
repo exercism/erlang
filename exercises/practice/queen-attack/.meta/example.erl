@@ -1,4 +1,4 @@
--module(example).
+-module(queen_attack).
 
 -export([can_attack/2]).
 

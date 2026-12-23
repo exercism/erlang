@@ -1,4 +1,4 @@
--module(example).
+-module(anagram).
 
 -export([find_anagrams/2]).
 
