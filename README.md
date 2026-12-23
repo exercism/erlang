@@ -44,8 +44,7 @@ students if the exercise becomes tricky or might not be obvious.
 -include_lib("eunit/include/eunit.hrl").
 ```
 
-You will need to add entry for the exercise in the track's `config.json` file,
-which you will find in the respository's root directory (two levels up).
+You will need to add entry for the exercise in the track's `config.json` file, which you will find in the respository's root directory (two levels up).
 For details see [Exercise configuration](https://github.com/exercism/docs/blob/master/language-tracks/configuration/exercises.md).
 
 ### Before pushing
