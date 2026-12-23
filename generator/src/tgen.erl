@@ -265,7 +265,6 @@ generate_test_module(SHA, Module, ModuleName, Tests) ->
         ),
         tgs:module(SluggedModName ++ "_tests"),
         nl,
-        tgs:include_lib("erl_exercism/include/exercism.hrl"),
         tgs:include_lib("eunit/include/eunit.hrl")
     ],
 

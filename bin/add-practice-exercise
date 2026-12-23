@@ -43,7 +43,6 @@ printf '%s\n' '-module(example).' > "$scaffold/.meta/example.erl"
 cat > "$scaffold/test/${module}_tests.erl" <<EOF
 -module('${module}_tests').
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 EOF
 
