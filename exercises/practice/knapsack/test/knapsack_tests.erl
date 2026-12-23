@@ -1,6 +1,5 @@
 -module(knapsack_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 '1_no_items_test_'() ->

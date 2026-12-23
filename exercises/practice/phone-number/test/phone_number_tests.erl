@@ -1,6 +1,5 @@
 -module(phone_number_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 cleans_number_test() ->
