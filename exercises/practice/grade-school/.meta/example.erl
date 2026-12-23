@@ -1,4 +1,4 @@
--module(example).
+-module(grade_school).
 
 -export([add/3, get/2, get/1, new/0]).
 

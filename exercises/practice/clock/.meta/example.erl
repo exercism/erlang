@@ -1,4 +1,4 @@
--module(example).
+-module(clock).
 
 -export([create/2,
          is_equal/2,

@@ -1,4 +1,4 @@
--module(example).
+-module(dominoes).
 
 -export([can_chain/1]).
 

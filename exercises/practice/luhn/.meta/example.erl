@@ -1,4 +1,4 @@
--module(example).
+-module(luhn).
 -export([valid/1]).
 
 

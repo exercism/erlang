@@ -1,4 +1,4 @@
--module(example).
+-module(grains).
 -export([square/1, total/0]).
 
 square(N) when N>=1, N=<64 ->

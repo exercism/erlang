@@ -1,4 +1,4 @@
--module(example).
+-module(nth_prime).
 
 -export([prime/1]).
 

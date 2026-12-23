@@ -1,4 +1,4 @@
--module(example).
+-module(pangram).
 
 -export([is_pangram/1]).
 

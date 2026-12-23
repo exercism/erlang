@@ -1,4 +1,4 @@
--module(example).
+-module(all_your_base).
 -export([rebase/3]).
 
 rebase(_Input, SrcBase, _DstBase) when SrcBase < 2 ->

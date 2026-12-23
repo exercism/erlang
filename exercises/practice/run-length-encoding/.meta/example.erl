@@ -1,4 +1,4 @@
--module(example).
+-module(run_length_encoding).
 
 -export([encode/1, decode/1]).
 

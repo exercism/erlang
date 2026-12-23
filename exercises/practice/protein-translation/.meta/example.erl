@@ -1,4 +1,4 @@
--module(example).
+-module(protein_translation).
 
 -export([proteins/1]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(diamond).
 
 -export([rows/1]).
 

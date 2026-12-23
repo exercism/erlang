@@ -1,4 +1,4 @@
--module(example).
+-module(connect).
 
 -export([winner/1]).
 

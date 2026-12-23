@@ -1,4 +1,4 @@
--module(example).
+-module(book_store).
 
 -export([total/1]).
 

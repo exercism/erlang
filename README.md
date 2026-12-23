@@ -23,25 +23,31 @@ When there is a mention of "slug-name", it refers to the slug as used on exercis
 In contrast, "erlangified_slug_name" is the slug-name with all dashes (`-`) replaced by underscores (`_`) to make the name compatible with Erlang syntax.
 
   1. Create a folder `exercises/<slug-name>`.
-  2. Set up folder structure (`src`, and `test`).
+  2. Set up folder structure (`.meta`, `src`, and `test`).
   3. Copy `rebar.config` and `src/*.app.src` from another exercise.
     1. Leave `rebar.config` unchanged.
     1. Rename `src/*.app.src` to `src/<erlangified_slug_name>.app.src`.
     1. On the first line of this file change the old erlangified_slug_name to the new one.
     1. On the second line change the old slug-name to the new one.
-  4. In the `src`-folder, create two files: `example.erl` and `<erlangified_slug_name>.erl`.
-   The first is for your example solution, the second is the 'empty' solution to give students a place to start.
-   You might take the files from another exercise as your starting point.
-   Ensure their module names match their (new) file names.
-  5. In the `test`-folder, create one file: `<erlangified_slug_name>_tests.erl` and insert the boilerplate code shown below.
+  4. In the `src`-folder, create one file: `<erlangified_slug_name>.erl`.
+   You might take the file from another exercise as your starting point.
+   Ensure its module name matches its (new) file name.
+  5. In the `test`-folder, create one file: `<erlangified_slug_name>_tests.erl`
+   and insert the boilerplate code shown below.
    This file is for the test cases.
-  6. Implement/correct your solution in `src/example.erl`.
+  6. Implement/correct your solution in `src/<erlangified_slug_name>.erl`.
   7. Add tests to `<erlangified_slug_name>_tests.erl`.
   8. Run tests using `rebar3 eunit`.
 
 Repeat steps 6, 7, and 8 until all tests are implemented and your example solution passes them all.
 
-If there is a `exercises/<slug-name>/canonical-data.json` in [problem-specifications](https://github.com/exercism/problem-specifications), make sure to implement your tests and examples in a way that the canonical data is integrated and not violated.
+Then move your solution to `.meta/example.erl`, and keep `<erlangified_slug_name>` as its module name.
+In its place, create a new `src/<erlangified_slug_name>.erl` with the 'empty' solution, to give students a place to start.
+
+If there is a `exercises/<slug-name>/canonical-data.json`
+in [problem-specifications](https://github.com/exercism/problem-specifications), make sure to
+implement your tests and examples in a way that the canonical data is
+integrated and not violated.
 
 You may add further tests, as long as they do not violate canonical data and add value to the exercise or are necessary for erlang specific things.
 

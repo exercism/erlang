@@ -1,4 +1,4 @@
--module(example).
+-module(parallel_letter_frequency).
 
 -export( [dict/1] ).
 

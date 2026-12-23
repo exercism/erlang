@@ -1,4 +1,4 @@
--module(example).
+-module(series).
 
 -export([slices/2]).
 

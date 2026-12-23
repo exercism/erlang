@@ -1,4 +1,4 @@
--module(example).
+-module(transpose).
 
 -export([transpose/1]).
 

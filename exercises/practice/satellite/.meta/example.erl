@@ -1,4 +1,4 @@
--module(example).
+-module(satellite).
 
 -export([tree_from_traversals/2]).
 

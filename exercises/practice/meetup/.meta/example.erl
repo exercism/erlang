@@ -1,4 +1,4 @@
--module(example).
+-module(meetup).
 -export([meetup/4]).
 
 -type year() :: non_neg_integer().

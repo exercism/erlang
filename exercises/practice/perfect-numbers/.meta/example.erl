@@ -1,4 +1,4 @@
--module(example).
+-module(perfect_numbers).
 
 -export([classify/1]).
 

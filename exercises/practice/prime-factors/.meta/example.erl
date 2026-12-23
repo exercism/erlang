@@ -1,4 +1,4 @@
--module(example).
+-module(prime_factors).
 
 -export([factors/1]).
 

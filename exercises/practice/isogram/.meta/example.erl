@@ -1,4 +1,4 @@
--module(example).
+-module(isogram).
 
 -export([is_isogram/1]).
 

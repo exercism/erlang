@@ -1,4 +1,4 @@
--module(example).
+-module(circular_buffer).
 
 -export( [create/1, read/1, size/1, write/2, write_attempt/2] ).
 

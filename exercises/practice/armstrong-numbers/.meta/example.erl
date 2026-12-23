@@ -1,4 +1,4 @@
--module(example).
+-module(armstrong_numbers).
 
 -export([is_armstrong_number/1]).
 

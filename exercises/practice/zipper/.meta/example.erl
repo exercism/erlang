@@ -1,4 +1,4 @@
--module(example).
+-module(zipper).
 
 -export([from_tree/1, to_tree/1, up/1, left/1, right/1, value/1, set_value/2, set_left/2, set_right/2, new_tree/3]).
 

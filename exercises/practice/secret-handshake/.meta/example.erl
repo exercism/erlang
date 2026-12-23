@@ -1,4 +1,4 @@
--module(example).
+-module(secret_handshake).
 
 -export([commands/1]).
 

@@ -1,4 +1,4 @@
--module(example).
+-module(rational_numbers).
 
 -export([absolute/1, add/2, divide/2, exp/2, mul/2, reduce/1, sub/2]).
 

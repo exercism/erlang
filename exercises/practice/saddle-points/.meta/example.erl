@@ -1,4 +1,4 @@
--module(example).
+-module(saddle_points).
 
 -export([saddle_points/1]).
 
