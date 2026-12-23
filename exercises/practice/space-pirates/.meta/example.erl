@@ -1,4 +1,4 @@
--module(example).
+-module(space_pirates).
 
 -export([start_command_ship/0, spawn_pirate_ship/2, ship_exists/2, create_mission_ref/0,
          send_message/3, message_received/2, get_last_message/2, enable_distress_beacon/1,
@@ -80,10 +80,13 @@ enable_distress_beacon(CommandShip) ->
 
 %% Link two ship processes
 link_ships(ShipA, ShipB) ->
-  ShipA ! {link_to, ShipB},
-  ShipB ! {link_to, ShipA},
-  timer:sleep(10), % Small delay to ensure linking
-  ok.
+  ShipA ! {link_to, ShipB, self()},
+  receive
+    {linked, ShipB} ->
+      ok
+  after 1000 ->
+    {error, timeout}
+  end.
 
 %% Destroy a ship with a reason
 destroy_ship(Ship, Reason) ->
@@ -176,8 +179,9 @@ command_ship_loop(State) ->
       Exists = lists:keymember(Name, 1, State#ship_state.ships_registry),
       From ! {ship_exists_response, Exists},
       command_ship_loop(State);
-    {link_to, Ship} ->
+    {link_to, Ship, From} ->
       link(Ship),
+      From ! {linked, Ship},
       command_ship_loop(State);
     {auto_replace, Enable} ->
       command_ship_loop(State#ship_state{auto_replace = Enable});
@@ -265,8 +269,9 @@ pirate_ship_loop(State) ->
         end,
       From ! {message_response, Message},
       pirate_ship_loop(State);
-    {link_to, Ship} ->
+    {link_to, Ship, From} ->
       link(Ship),
+      From ! {linked, Ship},
       pirate_ship_loop(State);
     {register_auth_ref, Ref} ->
       AuthRefs = [Ref | State#ship_state.auth_refs],
