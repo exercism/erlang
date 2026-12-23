@@ -71,6 +71,14 @@
         ]
       },
       {
+        "slug": "dnd-character",
+        "name": "D&D Character",
+        "uuid": "4fc39dbe-4515-40d6-a59a-2098887b2a76",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
         "slug": "darts",
         "name": "Darts",
         "uuid": "72c8d390-4f07-4ec2-8e5a-4f57cf04e29c",
