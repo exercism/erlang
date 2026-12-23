@@ -81,11 +81,11 @@
 
 %% Random character tests
 
-'18_random_character_has_valid_values_test_'() ->
-    {"random character has each ability within range and valid hitpoints",
+'18_random_character_is_valid_test_'() ->
+    {"random character is valid",
      fun() ->
         Characters = [dnd_character:character() || _ <- lists:seq(1, 20)],
-        
+
         lists:foreach(fun(Character) ->
             #{
               strength := Strength,
@@ -96,7 +96,7 @@
               charisma := Charisma,
               hitpoints := Hitpoints
             } = Character,
-              
+
             ?assert(Strength >= 3 andalso Strength =< 18),
             ?assert(Dexterity >= 3 andalso Dexterity =< 18),
             ?assert(Constitution >= 3 andalso Constitution =< 18),
@@ -107,4 +107,3 @@
         end, Characters),
         ok
      end}.
-

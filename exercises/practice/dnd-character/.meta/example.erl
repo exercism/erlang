@@ -1,4 +1,4 @@
--module(example).
+-module(dnd_character).
 -export([modifier/1, ability/0, character/0]).
 
 %% @doc Calculate the ability modifier for a given ability score
@@ -31,4 +31,3 @@ character() ->
         charisma => ability(),
         hitpoints => 10 + modifier(Constitution)
     }.
-
