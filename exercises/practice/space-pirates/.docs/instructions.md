@@ -4,7 +4,7 @@ Your task is to implement a reliable communication system for Captain Nova's pir
 
 The system needs to handle ship-to-ship communication, distress signals, authentication, and automatic ship replacement when one is destroyed.
 
-Core Requirements
+## Core Requirements
 
 - Command Ship - Implement a central command ship process that acts as a supervisor for the fleet
 - Pirate Ships - Create ship processes that can send and receive authenticated messages
@@ -13,13 +13,13 @@ Core Requirements
 - Ship Registry - Maintain a registry of active ships in the fleet
 - Auto-Replacement - When a ship is destroyed, automatically spawn a replacement
 
-Concepts You'll Be Using
+## Concepts You'll Be Using
 
-- Process Creation: Using spawn/1 and spawn_link/1 to create processes
+- Process Creation: Using `spawn/1` and `spawn_link/1` to create processes
 - Message Passing: Sending messages between processes using the `!` operator
-- Process Linking: Using link/1 to connect processes
-- Exit Signal Handling: Using process_flag(trap_exit, true) to catch process termination
-- References: Using make_ref/0 to create unique identifiers for messages
+- Process Linking: Using `link/1` to connect processes
+- Exit Signal Handling: Using `process_flag(trap_exit, true)` to catch process termination
+- References: Using `make_ref/0` to create unique identifiers for messages
 - Process Registration: Maintaining a registry of processes
 
 ## Your Task
