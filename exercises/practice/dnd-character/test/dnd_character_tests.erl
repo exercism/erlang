@@ -73,17 +73,17 @@
 
 '17_random_ability_is_within_range_test_'() ->
     {"random ability is within range",
-     fun() ->
+     ?_test(begin
         Results = [dnd_character:ability() || _ <- lists:seq(1, 200)],
         [?assert(Result >= 3 andalso Result =< 18) || Result <- Results],
         ok
-     end}.
+     end)}.
 
 %% Random character tests
 
 '18_random_character_is_valid_test_'() ->
     {"random character is valid",
-     fun() ->
+     ?_test(begin
         Characters = [dnd_character:character() || _ <- lists:seq(1, 20)],
 
         lists:foreach(fun(Character) ->
@@ -106,4 +106,4 @@
             ?assertEqual(10 + dnd_character:modifier(Constitution), Hitpoints)
         end, Characters),
         ok
-     end}.
+     end)}.
