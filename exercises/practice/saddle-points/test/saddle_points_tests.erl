@@ -3,7 +3,6 @@
 
 -module(saddle_points_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 can_identify_single_saddle_point_test()	->

@@ -3,7 +3,6 @@
 
 -module(list_ops_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 append_empty_lists_test() ->

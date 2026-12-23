@@ -56,7 +56,6 @@ Also please make sure to add a `HINTS.md` with some hints for the students if th
 ```erl
 -module(<test module name>).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 ```
 

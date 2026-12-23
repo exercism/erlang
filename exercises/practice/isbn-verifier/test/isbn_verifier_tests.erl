@@ -5,7 +5,6 @@
 
 -module(isbn_verifier_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 

@@ -1,6 +1,5 @@
 -module(beer_song_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 verse_test() ->
