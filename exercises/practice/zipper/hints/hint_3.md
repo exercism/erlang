@@ -14,5 +14,4 @@ or
 
 The immediate parent should be the easiest to access.
 
-A zipper record contains the nodes value, left branch right branch and the
-trail.
+A zipper record contains the nodes value, left branch right branch and the trail.

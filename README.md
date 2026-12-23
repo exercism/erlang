@@ -4,33 +4,23 @@ Exercism exercises in Erlang
 
 ## Contributing guide
 
-For general information about how exercism works, please see the
-[contributing guide](https://github.com/exercism/x-api/blob/master/CONTRIBUTING.md#the-exercise-data).
+For general information about how exercism works, please see the [contributing guide](https://github.com/exercism/x-api/blob/master/CONTRIBUTING.md#the-exercise-data).
 
 If you create “claiming” PRs with obviously unfinished code, please provide an estimate in the PR description when you will continue to work on the PR or you think it will be finished.
 
 ### Setting up your system for local development on the track
 
-Please make sure you have installed erlang/OTP and `rebar3` as
-described on [Installing Erlang](https://exercism.org/docs/tracks/erlang/installation)
-or `docs/INSTALLATION.md` in this repository. Also run
-`bin/fetch-configlet` to download the JSON-checker.
+Please make sure you have installed erlang/OTP and `rebar3` as described on [Installing Erlang](https://exercism.org/docs/tracks/erlang/installation) or `docs/INSTALLATION.md` in this repository.
+Also run `bin/fetch-configlet` to download the JSON-checker.
 
-Please make sure you use one of the releases of erlang/OTP as
-specified in `.github/workflows/main.yml` (see the
-`jobs.test_erlang.strategy.matrix.otp` key), as these are the ones
-officially tested and supported by this track.
+Please make sure you use one of the releases of erlang/OTP as specified in `.github/workflows/main.yml` (see the `jobs.test_erlang.strategy.matrix.otp` key), as these are the ones officially tested and supported by this track.
 
-Feel free to use any feature that was introduced in the oldest version
-of the range, while also avoiding everything that has been removed or
-deprecated in the newest one.
+Feel free to use any feature that was introduced in the oldest version of the range, while also avoiding everything that has been removed or deprecated in the newest one.
 
 ### Implementing an exercise
 
-When there is a mention of "slug-name", it refers to the slug as used
-on exercism URLs.  In contrast, "erlangified_slug_name" is the slug-name
-with all dashes (`-`) replaced by underscores (`_`) to make the name
-compatible with Erlang syntax.
+When there is a mention of "slug-name", it refers to the slug as used on exercism URLs.
+In contrast, "erlangified_slug_name" is the slug-name with all dashes (`-`) replaced by underscores (`_`) to make the name compatible with Erlang syntax.
 
   1. Create a folder `exercises/<slug-name>`.
   2. Set up folder structure (`.meta`, `src`, and `test`).
@@ -49,8 +39,7 @@ compatible with Erlang syntax.
   7. Add tests to `<erlangified_slug_name>_tests.erl`.
   8. Run tests using `rebar3 eunit`.
 
-Repeat steps 6, 7, and 8 until all tests are implemented and your
-example solution passes them all.
+Repeat steps 6, 7, and 8 until all tests are implemented and your example solution passes them all.
 
 Then move your solution to `.meta/example.erl`, and keep `<erlangified_slug_name>` as its module name.
 In its place, create a new `src/<erlangified_slug_name>.erl` with the 'empty' solution, to give students a place to start.
@@ -60,12 +49,9 @@ in [problem-specifications](https://github.com/exercism/problem-specifications),
 implement your tests and examples in a way that the canonical data is
 integrated and not violated.
 
-You may add further tests, as long as they do not violate canonical
-data and add value to the exercise or are necessary for erlang
-specific things.
+You may add further tests, as long as they do not violate canonical data and add value to the exercise or are necessary for erlang specific things.
 
-Also please make sure to add a `HINTS.md` with some hints for the
-students if the exercise becomes tricky or might not be obvious.
+Also please make sure to add a `HINTS.md` with some hints for the students if the exercise becomes tricky or might not be obvious.
 
 ```erl
 -module(<test module name>).
@@ -74,15 +60,13 @@ students if the exercise becomes tricky or might not be obvious.
 -include_lib("eunit/include/eunit.hrl").
 ```
 
-You will need to add entry for the exercise in the track's `config.json` file,
-which you will find in the respository's root directory (two levels up).
+You will need to add entry for the exercise in the track's `config.json` file, which you will find in the respository's root directory (two levels up).
 For details see [Exercise configuration](https://github.com/exercism/docs/blob/master/language-tracks/configuration/exercises.md).
 
 ### Before pushing
 
-Please make sure, that all tests pass by running
-`_test/check-exercises.escript`. On windows you might need to call
-`escript _test/check-exercises.escript`. Also a run of `bin/configlet lint`
-should pass without error message.
+Please make sure, that all tests pass by running `_test/check-exercises.escript`.
+On windows you might need to call `escript _test/check-exercises.escript`.
+Also a run of `bin/configlet lint` should pass without error message.
 
 Both programs will be run on CI and a merge is unlikely if tests fail.
