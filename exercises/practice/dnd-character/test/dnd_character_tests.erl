@@ -1,6 +1,5 @@
 -module(dnd_character_tests).
 
--include_lib("erl_exercism/include/exercism.hrl").
 -include_lib("eunit/include/eunit.hrl").
 
 %% Ability modifier tests
