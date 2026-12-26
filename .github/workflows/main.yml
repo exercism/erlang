@@ -18,7 +18,7 @@ jobs:
       run: |
         all_versions=$(gh api graphql -f query='query { repository(owner: "erlang", name: "otp") { releases(last: 100, orderBy: {field: CREATED_AT, direction: ASC}) { nodes { tagName } } } }' --jq '.data.repository.releases.nodes[].tagName | select(. | contains("rc") | not) | .[4:8] | select(test("^[0-9]+\\.[0-9]+$"))' | sort -u -n)
         latest_versions=$(./bin/get_latest_majors_for_ci_matrix.py <<< "$all_versions")
-        printf "::set-output name=versions::%s" "$latest_versions"
+        printf 'versions=%s\n' "$latest_versions" >> "$GITHUB_OUTPUT"
 
   test_erlang:
     name: Test examples against OTP ${{ matrix.otp }}
