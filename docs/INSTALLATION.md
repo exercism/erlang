@@ -40,4 +40,4 @@ choco install rebar3
 
 ## Installing from Source
 
-Get [a recent Erlang OTP](http://www.erlang.org/downloads) and follow their [build-instructions](https://github.com/erlang/otp/blob/maint/HOWTO/INSTALL.md).
+Get [a recent Erlang OTP](https://www.erlang.org/downloads) and follow their [build-instructions](https://github.com/erlang/otp/blob/maint/HOWTO/INSTALL.md).
