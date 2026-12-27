@@ -1,0 +1,14 @@
+-module('tgen_%{slug}').
+
+-behaviour(tgen).
+
+-export([revision/0, generate_test/2]).
+
+revision() ->
+    1.
+
+%% Implement this callback before removing the .template suffix.
+%% Pass N and the case description to tgen:to_test_name/2.
+%% Return {ok, Test, [{FunctionName, ArgumentNames}]} or ignore the case.
+generate_test(_N, _Case) ->
+    error(not_implemented).
