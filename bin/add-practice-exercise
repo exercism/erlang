@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+
+# Synopsis:
+# Scaffold the files for a new practice exercise.
+# After creating the exercise, follow the instructions in the output.
+#
+# Example:
+# bin/add-practice-exercise -a your-github-username -d 3 bottle-song
+
+set -euo pipefail
+scriptname=$0
+
+help_and_exit() {
+    echo >&2 "Scaffold the files for a new practice exercise."
+    echo >&2 "Usage: ${scriptname} [-h] [-a author] [-d difficulty] <exercise-slug>"
+    echo >&2 "Where: author is the GitHub username of the exercise creator."
+    echo >&2 "Where: difficulty is between 1 (easiest) and 10 (hardest)."
+    exit "${1:-1}"
+}
+
+die() { echo >&2 "$*"; exit 1; }
+
+required_tool() {
+    command -v "${1}" >/dev/null 2>&1 ||
+        die "${1} is required but not installed. Please install it and make sure it's in your PATH."
+}
+
+require_files_template() {
+    jq -e --arg key "${1}" '.files[$key] | length > 0' config.json > /dev/null ||
+        die "The '.files.${1}' array in the 'config.json' file is empty."
+}
+
+author=''
+difficulty='1'
+while getopts :ha:d: opt; do
+    case $opt in
+        h) help_and_exit 0 ;;
+        a) author=$OPTARG ;;
+        d) difficulty=$OPTARG ;;
+        :) echo >&2 "Missing argument for -$OPTARG"; help_and_exit ;;
+        \?) echo >&2 "Unknown option: -$OPTARG"; help_and_exit ;;
+    esac
+done
+shift "$((OPTIND - 1))"
+
+[[ $# == 1 ]] || help_and_exit
+
+slug="${1}"
+[[ $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || die "Invalid exercise slug: $slug"
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+required_tool jq
+require_files_template "solution"
+require_files_template "test"
+require_files_template "example"
+
+exercise_dir="exercises/practice/${slug}"
+[[ ! -e $exercise_dir && ! -L $exercise_dir ]] || die "Already exists: $exercise_dir"
+configured=$(jq -r --arg slug "$slug" \
+    '.exercises | any((.practice[]?.slug, .concept[]?.slug, .foregone[]?); . == $slug)' config.json)
+[[ $configured == false ]] || die "Exercise '$slug' is already in config.json."
+
+if [[ -z "${author}" ]]; then
+    read -rp 'Your GitHub username: ' author
+fi
+
+./bin/fetch-configlet
+./bin/configlet create --practice-exercise "${slug}" --author "${author}" --difficulty "${difficulty}"
+
+config_json_file="${exercise_dir}/.meta/config.json"
+solution_file=$(jq -r '.files.solution[0]' "${config_json_file}")
+test_file=$(jq -r '.files.test[0]' "${config_json_file}")
+example_file=$(jq -r '.files.example[0]' "${config_json_file}")
+module=${slug//-/_}
+test_module=$(basename "${test_file}" .erl)
+
+cp defaults/rebar.config "${exercise_dir}/rebar.config"
+sed -e "s/%{snake_slug}/${module}/g" -e "s/%{slug}/${slug}/g" \
+    defaults/exercise.app.src > "${exercise_dir}/src/${module}.app.src"
+
+printf '%s\n' "-module('${module}')." > "${exercise_dir}/${solution_file}"
+printf '%s\n' "-module('${module}')." > "${exercise_dir}/${example_file}"
+cat > "${exercise_dir}/${test_file}" << TEST_FILE
+-module('${test_module}').
+
+-include_lib("eunit/include/eunit.hrl").
+TEST_FILE
+
+if [[ -f "${exercise_dir}/.meta/tests.toml" ]]; then
+    generator_template="${exercise_dir}/.meta/generator/tgen_${slug}.erl.template"
+    mkdir -p "${exercise_dir}/.meta/generator"
+    sed "s/%{slug}/${slug}/g" defaults/exercise-generator.erl.template > "${generator_template}"
+
+    test_steps=$(cat << TEST_STEPS
+- Implement the generator in '${generator_template}' and remove the .template suffix.
+  - Mark any cases you want to skip with "include = false" in '${exercise_dir}/.meta/tests.toml'.
+  - Run 'make -C generator testgen' and './generator/testgen generate ${slug}'.
+    See generator/README.md for the problem-specifications setup.
+TEST_STEPS
+)
+else
+    test_steps="- Write the test suite in '${exercise_dir}/${test_file}'."
+fi
+
+cat << NEXT_STEPS
+Your next steps are:
+${test_steps}
+- Implement the example solution in '${exercise_dir}/${example_file}'.
+- Verify it with 'bin/verify-exercises'.
+- Complete the student stub in '${exercise_dir}/${solution_file}'.
+- Check the track configuration with 'bin/configlet lint' and 'bin/configlet fmt'.
+NEXT_STEPS

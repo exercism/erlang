@@ -1,0 +1,2 @@
+TemplateDirs = filelib:wildcard("../exercises/practice/*/.meta/generator", filename:dirname(SCRIPT)),
+[{src_dirs, ["src" | TemplateDirs]} | CONFIG].
