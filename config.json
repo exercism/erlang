@@ -721,6 +721,14 @@
         ]
       },
       {
+        "slug": "game-of-life",
+        "name": "Conway's Game of Life",
+        "uuid": "14c7124a-7dbc-4f7c-a852-84413f195053",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
         "slug": "knapsack",
         "name": "Knapsack",
         "uuid": "81112de9-5d24-457d-ab17-7ea989464662",
