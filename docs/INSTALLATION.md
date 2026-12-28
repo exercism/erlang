@@ -17,17 +17,14 @@ $ brew install erlang rebar@3
 ## On Linux
 
 * Fedora 17+ and Fedora Rawhide: `sudo yum -y install erlang`
-* Arch Linux: `sudo pacman -S erlang`
+* Arch Linux: `sudo pacman -S erlang rebar3`
 * Ubuntu/Debian: `sudo apt-get install erlang`
 
 It may happen that the packages above are dated.
 At least for ubuntu 16.04 it should still be able to run the tests.
 If your package gets to old (older than OTP 17.0) please consider a build from source or using [`kerl`](https://github.com/kerl/kerl) or [`asdf-vm`](https://github.com/asdf-vm/asdf) and [`asdf-erlang`](https://github.com/asdf-vm/asdf-erlang) instead (follow installation instructions in the corresponding repositories).
 
-Also fetch the latest `rebar3` from rebar3.org and put it somewhere in your `$PATH` and make it executable.
-(PRs that describe this better or via package manager are welcome).
-
-* Arch Linux: [install](https://wiki.archlinux.org/index.php/Arch_User_Repository#Installing_packages) the AUR package [`rebar3`](https://aur.archlinux.org/packages/rebar3).
+To install Rebar3 manually, fetch the latest `rebar3` from rebar3.org, put it somewhere in your `$PATH`, and make it executable.
 
 ## On Windows
 
@@ -40,4 +37,4 @@ choco install rebar3
 
 ## Installing from Source
 
-Get [a recent Erlang OTP](http://www.erlang.org/downloads) and follow their [build-instructions](https://github.com/erlang/otp/blob/maint/HOWTO/INSTALL.md).
+Get [a recent Erlang OTP](https://www.erlang.org/downloads) and follow their [build-instructions](https://github.com/erlang/otp/blob/maint/HOWTO/INSTALL.md).
