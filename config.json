@@ -775,6 +775,19 @@
         ]
       },
       {
+        "slug": "space-pirates",
+        "name": "Space Pirates",
+        "uuid": "c9e78be6-8e53-4507-a143-ae927069d901",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "processes",
+          "references",
+          "concurrency"
+        ]
+      },
+      {
         "slug": "variable-length-quantity",
         "name": "Variable Length Quantity",
         "uuid": "1acd7529-c487-4bea-9146-620b8ad5ef34",
